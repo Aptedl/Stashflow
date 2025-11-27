@@ -1,0 +1,233 @@
+Class definitions and suggestions for separating workload and maximizing efficiency and interoperability:
+
+UI Steps and Program Behaviour:
+
+1. Intro and Welcome Page - Needs a cool design!
+	Start New Profile
+		Default
+		Wizard...
+		From Existing Profile...
+	Load Profile...
+	Load Recent Profile
+		%Most Recent Profile Name
+		%Next Most Recent
+		%3rd Most Recent
+	Help (Note - this system does not handle dividends or calculate payments of OAS. Please see help for list of known limitations)
+
+2. Main Window (As created already)
+	Income
+	Expenses
+	Assets
+	Debt
+	Other (Rates, Events)
+
+3. Income
+	Description
+	Radio Buttons (can only select one) - One-time, Ongoing (default to Ongoing)
+	Frequency - Monthly (Default) - Annually, Weekly, Other (X times per year)
+	Grows at the rate of inflation - Yes (Default)/No
+		Use Global Inflation Rate - Yes (Default)/No - Choose an existing rate/Create new rate
+	Taxable - Yes/No
+	Start Event: Current Date (Default)/Add Event...
+	Ending Event: Retirement Date (Default)/Add Event...
+
+4. Rates
+	Inflation Rates Add/Remove (If one is removed, you must show the user if it is used by any income/assett/expense/liability and ask them what rate to use instead)
+	List names of existing rates with their %
+	Use custom rates per year...
+
+	Same as above for Depreciation
+
+5. Events
+	Inheritance Payout Date (Default @ age 100)
+	Retirement Date (Default @ age 65)
+	Current Date (Default @ year this profile was created)
+
+6. Custom Rate Schedule
+	Infation % set per year after current date... IE: uses global rate except for...
+	Current Date + 1 year % = 6%
+	Current Date + 2 year % = 4%
+	Current Date + 5 year % = 8%
+	and so on...
+
+7. Assets & Investments
+	Description
+	Goes up or down in value?(default yes)
+		Inflation/Depreciation/Annual Interest Rate (choose from rates or add)
+	Asset value loss or gain is tax deductible? Yes/No
+		If yes, is this calculated upon sale or annually?
+	Asset can be cashed by: (Default current year)
+	Can asset be partially sold? Yes/No
+	Year Acquired (default current year), if future year...
+		Paid from liquid assets or gifted?
+
+
+
+
+Application Class:
+	Handles graphics and data sharing between classes
+
+Asset Class:
+	Description = "Savings Account" #Name of this asset
+	Value = 1950.22 #Value in dollars
+	VariableValue = 1 #Whether this asset changes in value over time IE GIC vs Stock
+	RateID = 1 #Indicates which rate plan to use - in this case we'll pretend 1 is the default global inflation rate
+	Taxed = 1 #T/F, but could use as percentage Whether changes in value affect taxable income
+	TaxTime = 0 #Defaulting to 0 meaning annually, 1 being only in a year when this is sold
+	Available = 5 #Meaning in the year "current_year + 5", this can be used to pay for things - but not before then
+	Whole = 1 #T/FMeaning, like a painting, you can't sell parts of it, or if False, like a bank account, you can pull small amounts out or add cash in
+	Acquired = 0 #Meaning, the year you acquired it, IE: current_year + 0
+	Cost = 0 #Meaning, this is free - like gaining an inheritance, or a birthday gift of $100 - or Cost = 57529.32 meaning you will have to pay to get this assett if you are acquiring it in the future from your assetts at that time.
+    Untaxed = 0 #T/F Meaning, if this is a painting that is now worth 10,000 more than when you bought it, but you haven't sold it yet
+	Capital = 0 #T/FCapital gains - like paintings are taxed at half the rate
+	liquid = 1 # T/F if it is liquid
+
+	Possible file representation based on values above, with first 3 indicating an asset class is next:
+	3
+	Savings Account
+	1950.22
+	True
+	1
+	True
+	0
+	5
+	True
+	0
+	0
+    0
+    False
+    True
+	True
+
+
+
+
+income Class:
+	Description = "job" #Name of this income
+	Value = 1950.22 #Value in dollars
+	Frequency = 12 #How meany times per year do you get the above value
+	Taxed = 1 # T/FWhether changes in value affect taxable income
+	RateID = 0 #Indicates which rate plan to use - 1 is the default global inflation rate
+	milestoneID = 0 # 0 for custom, see below. 1 for default of start year to retirement year, 2 for other ids
+
+
+
+	Possible file representation based on values above, with first 1 indicating an income class is next:
+	1
+	job
+	1950.22
+	12
+	1
+	True
+	0
+	50
+
+
+
+Expenses Class:
+	Description = "food" #Name of this expense
+	Value = 50 #Value in dollars
+	Frequency = 12 #How meany times per year do you pay the above value
+	RateID = 1 #Indicates which rate plan to use - 1 is the default global inflation rate
+	Taxed = True #Whether changes in value affect taxable income
+	milestoneID = 0 # 0 for custom, see below. 1 for default of start year to retirement year, 2 for other ids
+	start = 0 #The year you start getting paying that amount, IE: current_year + 0
+	end = 100 #the year you stop paying that amount, IE: current_year + 80
+
+
+	Possible file representation based on values above, with first 2 indicating an Expenses class is next:
+	2
+	food
+	500
+	12
+	1
+	True
+	0
+	80
+
+
+(unfinnished)
+Liabilities Class:
+	Description = "mortage" #Name of liabilitie
+	Value = 1950.22 #Value in dollars
+	VariableValue = True #Whether this liabilitie changes in value over time
+	RateID = 1 #Indicates which rate plan to use - 1 is the default global inflation rate
+	Taxed = True #Whether changes in value affect taxable income
+	Acquired = 0 #Meaning, the year you acquired it, IE: current_year + 0
+
+
+	Possible file representation based on values above, with first 4 indicating an Liabilities class is next:
+	4
+	Savings Account
+	1950.22
+	True
+	1
+	True
+	0
+
+
+Rates class:
+	RateID = 2 #Indicates the rate plan - 1 is the default global inflation rate
+	Description = "custom inflation" #Name of rate
+	Percent = 12 #percentage increase/decrease
+
+
+	Possible file representation based on values above, with first 5 indicating an Rates class is next:
+	5
+	2
+	"custom inflation"
+	12
+
+
+(unfinnished)
+Custom Rate Schedule class:
+	RateId: 1 #Indicates which rate plan to use - 1 is the default global inflation rate
+	start = 0 #The year you want to start using the custom rate, IE: current_year + 0
+	end = 10 #The year you want to stop using the custom rate, IE: current_year + 10
+
+
+
+
+I is a list of income objects, A a list of Assett objects... Profile is the user profile providing default values including taxes, inflation assumptions, etc.
+Assume all entered as if Jan 1 of current year...
+RawDataCalc(I,A,E,L,Profile):
+
+	For all items in year 0
+		Sum Assets & Liabilities:
+			Sum value
+			Evaluate new value based on inflation/interest/depreciation rate
+			Sum taxable increases
+			Sum non-taxable increases
+			Sum and add any untaxed value increase
+		Sum Incomes:
+			sum tax exempt income
+			sum taxable income
+		Sum Expenses:
+			sum tax refundable expenses
+			sum regular expenses
+        !Apply Investment Plan:
+        If income > expenses:
+            Invest extra funds as directed (IE keep min of $X in cash, all extra goes into specific asset or adjustable asset with highest interest)
+        else:
+            Remove funds from slowest growing adjustable and available asset (IE bank account) - calculate value of asset based on growth/depreciation rate between now and inheritance payout date) Prioritize taking funds out of non registered, then TFSA, then RRSP
+
+
+	evaluate tax of (Sum of all taxable income - all refundable expenses)
+	If graph is showing "true" values:
+        Total expenses + tax and put on graph
+        Total income and put on graph
+        Total assets - total liabilities and put on graph (net worth)
+    If graph is showing net present value:
+        Same as above, but all values /(1+canadian inflation rate) to get current value
+
+    For all subsequent years from year 1 to inheritance payout date:
+        Same for loop of calculation above, but using the new values from prior year
+        To evaluate tax, apply current tax tables to the net present value of final income:
+            ApplyTaxTo(totalIncome in year X/((1+canadian inflation rate)^(X+1))
+        Then take each tax amount and multiply by (1+canadian inflation rate)^(X+1) to get the actual tax paid
+
+
+	Output all calculations for testing!
+
+
+	

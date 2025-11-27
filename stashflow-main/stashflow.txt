@@ -1,0 +1,42 @@
+{
+    "annual_income": 120000,
+    "monthly_expenses": 6000,
+    "age": 21,
+    "retirement_age": 65,
+    "inflation_rate": 2.5,
+    "assets": 0,
+    "liabilities": 0,
+    "children": 3,
+    "investments": 2,
+    "gifts": 1,
+    "OAS": 700,
+    "CPP": 1000,
+    "child_info": [
+        {
+            "number_of_children": 3,
+            "cost_per_month": 400,
+            "government_funds": 200,
+            "RESP": 200,
+            "child_age_info": [
+                {"starting_age": 20, "ending_age": 38},
+                {"starting_age": 25, "ending_age": 43},
+                {"starting_age": 30, "ending_age": 48}
+            ]
+        }
+    ],
+    "investment_info": [
+        {"amount": 1000, "interest": 2.1}
+    ],
+    "gift_info": [
+        {"amount": 35000, "age_received": 52}
+    ],
+    "fixed_asset_info": [
+        {"cost": 15000, "depreciation": 0.40, "age_bought": 20},
+        {"cost": 15000, "depreciation": 0.40, "age_bought": 25},
+    ]
+    "liquid_asset_info": [
+        {"cost": 15000, "depreciation": 0.40, "age_bought": 30},
+        {"cost": 15000, "depreciation": 0.40, "age_bought": 35},
+        {"cost": 15000, "depreciation": 0.40, "age_bought": 40}
+    ]
+}

@@ -1,0 +1,42 @@
+{
+    "year": 2024,
+    "age": 21,
+    "rate":[
+        {"description":"Default inflation","id":0,"frequency":1,"rate":0.025},
+        {"description":"Default loan","id":1,"frequency":1,"rate":0.055},
+        {"description":"Default investment","id":2,"frequency":1,"rate":0.045},
+        {"description":"Depreciation","id":3,"frequency":1,"rate":0.20},
+        {"description":"Cash interest rate","id":4,"frequency":1,"rate":0.0}
+    ],
+    "milestone":[
+        {"description":"2024","id":0,"start":2024},
+        {"description":"Work Life","id":1,"start":2025},
+        {"description":"Age 65","id":2,"start":2068},
+        {"description":"GIC and Car Due","id":3,"start":2029},
+        {"description":"Age 60 early retire","id":4,"start":2063},
+        {"description":"Inheritance Payout","id":5,"start":2103}
+    ],
+    "income": [
+        {"description":"job","value":3000.00,"frequency":12,"taxed":1,"rateID":0,"startID":1,"endID":4},
+        {"description":"OAS","value":700.00,"frequency":12,"taxed":1,"rateID":0,"startID":2,"endID":5},
+        {"description":"CPP","value":1200.00,"frequency":12,"taxed":1,"rateID":0,"startID":2,"endID":5}
+    ],
+    "expense": [
+        {"description":"Living Expenses","value":1000.00,"frequency":12,"taxed":0,"rateID":0,"startID":0,"endID":5},
+        {"description":"Commuting Expenses","value":500.00,"frequency":12,"taxed":0,"rateID":0,"startID":1,"endID":4}
+    ],
+    "liability": [
+        {"description":"Car Loan","value":12500.00,"frequency":12,"taxed":0,"rateID":0,"startID":1,"endID":3, "interestID":0,"pay":500}
+    ],
+    "asset": [
+        {"description":"Car","value":15000.00,"frequency":12,"taxed":0,"rateID":0,"startID":1,"endID":4, "interestID":0, "capital":0, "RESP":0},
+        {"description":"GIC","value":1000.00,"frequency":1,"taxed":1,"rateID":0,"startID":1,"endID":3, "interestID":0, "capital":0, "RESP":0},
+        {"description":"Cash","value":8000.00,"frequency":1,"taxed":0,"rateID":0,"startID":0,"endID":5, "interestID":4, "capital":0, "RESP":0}
+    ],
+    "provincial":
+        {"bracket":[11865, 49231.0, 98463.0, 150000.0, 220000.0],
+        "rate":[0, 5.05, 9.15, 11.16, 12.16, 13.16]},
+    "federal":
+        {"bracket":[13521,49020.0, 98040.0, 151978.0, 216511.0],
+        "rate":[0,15.0, 20.5, 26.0, 29.0, 33.0]}
+}

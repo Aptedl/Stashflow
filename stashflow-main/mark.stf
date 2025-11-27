@@ -1,0 +1,214 @@
+{
+    "age": 21,
+    "asset": [
+        {
+            "RESP": 0,
+            "capital": 0,
+            "description": "Car",
+            "endID": 4,
+            "frequency": 12,
+            "interestID": 0,
+            "rateID": 0,
+            "startID": 1,
+            "taxed": 0,
+            "value": 15000.0
+        },
+        {
+            "RESP": 0,
+            "capital": 0,
+            "description": "GIC",
+            "endID": 3,
+            "frequency": 1,
+            "interestID": 0,
+            "rateID": 0,
+            "startID": 1,
+            "taxed": 1,
+            "value": 1000.0
+        },
+        {
+            "RESP": 0,
+            "capital": 0,
+            "description": "Cash",
+            "endID": 5,
+            "frequency": 1,
+            "interestID": 4,
+            "rateID": 0,
+            "startID": 0,
+            "taxed": 0,
+            "value": 8000.0
+        },
+        {
+            "RESP": 0,
+            "capital": 0,
+            "description": "Test2",
+            "endID": 4,
+            "frequency": 1,
+            "interestID": 2,
+            "rateID": 0,
+            "startID": 0,
+            "taxed": 1,
+            "value": 5000
+        }
+    ],
+    "expense": [
+        {
+            "description": "Living Expenses",
+            "endID": 5,
+            "frequency": 12,
+            "rateID": 0,
+            "startID": 0,
+            "taxed": 0,
+            "value": 1000.0
+        },
+        {
+            "description": "Commuting Expenses",
+            "endID": 4,
+            "frequency": 12,
+            "rateID": 0,
+            "startID": 1,
+            "taxed": 0,
+            "value": 500.0
+        }
+    ],
+    "federal": {
+        "bracket": [
+            13521,
+            49020.0,
+            98040.0,
+            151978.0,
+            216511.0
+        ],
+        "rate": [
+            0,
+            15.0,
+            20.5,
+            26.0,
+            29.0,
+            33.0
+        ]
+    },
+    "income": [
+        {
+            "description": "job",
+            "endID": 4,
+            "frequency": 12,
+            "rateID": 0,
+            "startID": 1,
+            "taxed": 1,
+            "value": 3000.0
+        },
+        {
+            "description": "OAS",
+            "endID": 5,
+            "frequency": 12,
+            "rateID": 0,
+            "startID": 2,
+            "taxed": 1,
+            "value": 700.0
+        },
+        {
+            "description": "CPP",
+            "endID": 5,
+            "frequency": 12,
+            "rateID": 0,
+            "startID": 2,
+            "taxed": 1,
+            "value": 1200.0
+        }
+    ],
+    "liability": [
+        {
+            "description": "Car Loan",
+            "endID": 3,
+            "frequency": 12,
+            "interestID": 0,
+            "pay": 500,
+            "rateID": 0,
+            "startID": 1,
+            "taxed": 0,
+            "value": 12500.0
+        }
+    ],
+    "milestone": [
+        {
+            "description": "2024",
+            "id": 0,
+            "start": 2024
+        },
+        {
+            "description": "Work Life",
+            "id": 1,
+            "start": 2025
+        },
+        {
+            "description": "Age 65",
+            "id": 2,
+            "start": 2068
+        },
+        {
+            "description": "GIC and Car Due",
+            "id": 3,
+            "start": 2029
+        },
+        {
+            "description": "Age 60 early retire",
+            "id": 4,
+            "start": 2063
+        },
+        {
+            "description": "Inheritance Payout",
+            "id": 5,
+            "start": 2103
+        }
+    ],
+    "provincial": {
+        "bracket": [
+            11865,
+            49231.0,
+            98463.0,
+            150000.0,
+            220000.0
+        ],
+        "rate": [
+            0,
+            5.05,
+            9.15,
+            11.16,
+            12.16,
+            13.16
+        ]
+    },
+    "rate": [
+        {
+            "description": "Default inflation",
+            "frequency": 1,
+            "id": 0,
+            "rate": 0.025
+        },
+        {
+            "description": "Default loan",
+            "frequency": 1,
+            "id": 1,
+            "rate": 0.055
+        },
+        {
+            "description": "Default investment",
+            "frequency": 1,
+            "id": 2,
+            "rate": 0.045
+        },
+        {
+            "description": "Depreciation",
+            "frequency": 1,
+            "id": 3,
+            "rate": 0.2
+        },
+        {
+            "description": "Cash interest rate",
+            "frequency": 1,
+            "id": 4,
+            "rate": 0.0
+        }
+    ],
+    "year": 2024
+}

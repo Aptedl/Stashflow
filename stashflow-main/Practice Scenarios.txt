@@ -1,0 +1,41 @@
+Scenarios to cover:
+1. Use default global settings (Inflation 2.5%, 3 year trend tax brackets, retire 65, age 21, inheritance pays out at age 100)
+  I earn 120,000 per year and my expenses are 6000 per month. I save my money and don't invest it at all.
+Provide the raw data that shows my cashflow each year, my net worth, whether I can retire, and how much I can give away as an inheritance.
+
+2. Using default settings
+  Same as scenario 1 but with stocks that grow at the rate of inflation plus 2.1%
+
+3. Same as 2, but add a milestone of having a child from age 21 to 39. Lookup government funds and assume a cost of $400/month (remember, users will be able to set their expected costs)
+https://www.canada.ca/en/revenue-agency/campaigns/having-child-benefits-credits.html
+
+4. Same as 3, but add savings for an RESP for the child of $200/month. Add appropriate government bursaries and assume a growth rate of 3%
+https://www.moneysense.ca/save/investing/resp/how-much-money-does-the-government-contribute-to-an-resp/#:~:text=When%20you%20contribute%20to%20your%20child%E2%80%99s%20RESP%2C%20the,a%20big%20difference%20in%20bolstering%20your%20savings%20long-term.
+20% - 500/yr - 7200 max
+
+5. Same as 4, but add in CPP and OAS into the calculations for retirement <-- required for all future scenarios
+How Much Will CPP and OAS Increase in 2023?
+
+The maximum monthly CPP payment increased by 6.5% from $1,203.75 in 2022 to $1,306.57 in 2023.
+OAS payments increased by 1.3% in the October to December 2023 quarter to a maximum of $707.68 (age 65-74) and $778.45 (age 75 and over).
+
+6. Same as 5, but add a one time inheritance/gift of $35,000 at age 52
+
+7. Same as 6, but add a car purchase of $15,000 every 5 years with a depreciation rate of 40% per year (which means it will still be worth something when traded in for a new vehicle)
+
+8. Same as 7, but change the car situation from buying and trading in, to a standard monthly expense of $500/month.
+
+9. Same as __6__ but add a car rental every weekend for $100 and gas money to a friend for $50/month
+
+10. New scenario with adjusted global settings... I have a GIC that earns 4.5% that is worth $4000. The GIC interest is paid out each year on July 3. It is a 5 year GIC and was purchased July 3, 2022.
+
+My general settings are:
+  1. I expect inflation to be 5% in 2023, 3% next year, and 2% for the rest of time, except 2030 where I expect it to be 7%.
+  2. I expect federal and provincial taxes to adjust according to inflation, not based on the prior 3-year history.
+1. I am 18 years old, plan to retire at age 60, and expect to pay out any inheritance at age 99. I will sign up for CPP at age 62, reducing my payout overall, but getting it early.
+2. I pay $500/month in rent
+3. I earn $800/month gross (meaning, I haven't calculated what I get after tax/deductions/etc)
+4. Assume I always reinvest GIC's and any extra money at 1% higher than the inflation rate in that year for 5 years with GIC's paying out the interest annually.
+5. Assume all my GIC's use tax free savings accounts and that each year I get another $6000 of room 
+
+Provide the raw data that shows my cashflow each year, my net worth, and whether I can retire.
